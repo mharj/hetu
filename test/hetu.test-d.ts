@@ -1,5 +1,5 @@
 import {describe, expectTypeOf, it} from 'vitest';
-import {type z} from 'zod';
+import type {z} from 'zod';
 import {isFemale, isMale, isValidPersonId} from '../src';
 
 const femaleValue: string = '131052-308T';

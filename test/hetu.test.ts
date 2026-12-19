@@ -1,5 +1,4 @@
 import {describe, expect, it} from 'vitest';
-import {type z} from 'zod';
 import {getCheckSum, isFemale, isMale, isValidPersonId, parseStringToInt, validateString} from '../src';
 
 const femaleValue = '131052-308T';

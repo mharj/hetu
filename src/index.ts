@@ -1,5 +1,5 @@
 const checksumCharacterSet = '0123456789ABCDEFHJKLMNPRSTUVWXY';
-const checkSumMapLength = checksumCharacterSet.length; // is always 31
+const checkSumMapLength = checksumCharacterSet.length; // Is always 31
 
 /**
  * Parse string to integer
@@ -9,10 +9,10 @@ const checkSumMapLength = checksumCharacterSet.length; // is always 31
  * @since v0.0.7
  */
 export function parseStringToInt(value: string | undefined): number {
-	if (!value) {
+	if (value === undefined) {
 		throw new TypeError('Value is undefined');
 	}
-	const parsedValue = parseInt(value, 10);
+	const parsedValue = Math.trunc(Number(value));
 	if (Number.isNaN(parsedValue)) {
 		throw new TypeError(`Value is not a number: ${value}`);
 	}
@@ -42,7 +42,7 @@ export function validateString(value: unknown): string {
  */
 export function getCheckSum(index: number): string {
 	const checkSumChar = checksumCharacterSet[index];
-	if (!checkSumChar) {
+	if (checkSumChar === undefined) {
 		throw new RangeError(`Index out of bounds: ${index.toString()} (valid range: 0-${String(checkSumMapLength - 1)})`);
 	}
 	return checkSumChar;
@@ -77,7 +77,7 @@ export function isValidPersonId<BRAND = string>(personId: string): personId is s
 	const upperPersonId = personId.toUpperCase();
 	try {
 		return upperPersonId[10] === getCheckSum(parseStringToInt(upperPersonId.slice(0, 6) + upperPersonId.slice(7, 10)) % checkSumMapLength);
-	} catch (_error) {
+	} catch {
 		return false;
 	}
 }
@@ -98,7 +98,7 @@ export function isMale<BRAND = string>(personId: string): personId is string & B
 	if (!isValidPersonId(personId)) {
 		throw new TypeError(`${String(personId)} is not valid person id`);
 	}
-	return parseStringToInt(personId.slice(7, 10)) % 2 === 1; // check if the individual number is odd
+	return parseStringToInt(personId.slice(7, 10)) % 2 === 1; // Check if the individual number is odd
 }
 
 /**
