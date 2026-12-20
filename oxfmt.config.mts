@@ -7,11 +7,11 @@ export default defineConfig({
 	singleQuote: true,
 	sortImports: {
 		groups: [
-			['value-builtin', 'value-external', 'type-import'],
-			'type-internal',
-			'value-internal',
-			['type-parent', 'type-sibling', 'type-index'],
-			['value-parent', 'value-sibling', 'value-index'],
+			['value-builtin', 'type-builtin'],
+			['value-external', 'type-external'],
+			['type-internal', 'value-internal'],
+			['type-parent', 'type-sibling', 'type-index', 'value-parent', 'value-sibling', 'value-index'],
+			['side_effect', 'side_effect_style', 'style'],
 			'unknown',
 		],
 		newlinesBetween: false,
