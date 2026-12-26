@@ -10,6 +10,7 @@ export default defineConfig({
 		style: 'warn',
 		suspicious: 'warn',
 	},
+	plugins: ['typescript', 'unicorn', 'oxc', 'import'],
 	options: {
 		typeAware: true,
 		typeCheck: true,
@@ -31,6 +32,10 @@ export default defineConfig({
 		'unicorn/prefer-spread': 'off',
 		'unicorn/switch-case-braces': 'off',
 		'no-unnecessary-type-parameters': 'off',
+		'import/default': 'off',
+		'import/no-default-export': 'off',
+		'import/no-named-export': 'off',
+		'import/group-exports': 'off',
 	},
 	overrides: [
 		{
@@ -39,6 +44,7 @@ export default defineConfig({
 				'typescript/no-explicit-any': 'off',
 				'no-useless-undefined': 'off',
 				'no-inferrable-types': 'off',
+				'import/no-relative-parent-imports': 'off',
 			},
 		},
 	],
